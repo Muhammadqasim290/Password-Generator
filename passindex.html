@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #ffffff;
+        }
+        .container {
+            background-color: #333333;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            width: 350px;
+            text-align: center;
+        }
+        h1 {
+            color: #ffeb3b;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            color: #ffeb3b;
+            margin-right: 10px;
+        }
+        input[type="checkbox"] {
+            accent-color: #ffeb3b;
+        }
+        #password-length {
+            width: 100%;
+            accent-color: #ffeb3b;
+        }
+        #length-display {
+            color: #ffeb3b;
+            margin-top: 5px;
+        }
+        #password-display {
+            background-color: #1a1a1a;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            color: #ffffff;
+        }
+        button {
+            background-color: #ffeb3b;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #fbc02d;
+        }
+        button:active {
+            background-color: #e5a00d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+        <div id="password-display">Click Generate to create a password</div>
+        <div class="input-group">
+            <label for="length">Password Length: <span id="length-display">12</span></label>
+            <input type="range" id="password-length" min="4" max="32" value="12">
+        </div>
+        <div class="input-group">
+            <input type="checkbox" id="uppercase" checked>
+            <label for="uppercase">Uppercase (A-Z)</label>
+        </div>
+        <div class="input-group">
+            <input type="checkbox" id="lowercase" checked>
+            <label for="lowercase">Lowercase (a-z)</label>
+        </div>
+        <div class="input-group">
+            <input type="checkbox" id="numbers" checked>
+            <label for="numbers">Numbers (0-9)</label>
+        </div>
+        <div class="input-group">
+            <input type="checkbox" id="special" checked>
+            <label for="special">Special (!@#$%)</label>
+        </div>
+        <button onclick="generatePassword()">Generate</button>
+    </div>
+    <script>
+        const passwordDisplay = document.getElementById('password-display');
+        const lengthDisplay = document.getElementById('length-display');
+        const lengthSlider = document.getElementById('password-length');
+        const uppercaseCheckbox = document.getElementById('uppercase');
+        const lowercaseCheckbox = document.getElementById('lowercase');
+        const numbersCheckbox = document.getElementById('numbers');
+        const specialCheckbox = document.getElementById('special');
+
+        lengthSlider.addEventListener('input', () => {
+            lengthDisplay.textContent = lengthSlider.value;
+        });
+
+        function generatePassword() {
+            const length = parseInt(lengthSlider.value);
+            const useUppercase = uppercaseCheckbox.checked;
+            const useLowercase = lowercaseCheckbox.checked;
+            const useNumbers = numbersCheckbox.checked;
+            const useSpecial = specialCheckbox.checked;
+
+            const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+            const numbers = '0123456789';
+            const special = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+            let characters = '';
+            if (useUppercase) characters += uppercase;
+            if (useLowercase) characters += lowercase;
+            if (useNumbers) characters += numbers;
+            if (useSpecial) characters += special;
+
+            if (characters === '') {
+                passwordDisplay.textContent = 'Select at least one character type';
+                return;
+            }
+
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * characters.length);
+                password += characters[randomIndex];
+            }
+
+            passwordDisplay.textContent = password;
+        }
+    </script>
+</body>
+</html>
